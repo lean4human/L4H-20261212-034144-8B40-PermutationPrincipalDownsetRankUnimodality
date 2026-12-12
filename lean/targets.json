@@ -24,6 +24,30 @@
           "value": "该猜想问任意置换所含的不同模式个数按长度排列后，是否可能先下降、随后又上升。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty permutation gives a singleton rank sequence. Both endpoint ranks count one pattern. An endpoint peak leaves the corresponding comparison range empty. Equal adjacent counts are allowed.",
+        "correspondence": {
+          "conclusion": "For every generator there is a peak rank up to which the counts weakly increase and after which they weakly decrease.",
+          "correspondence": "A strictly increasing position map and value-order equivalence model containment. The finite subtype counts patterns by length. The adjacent inequalities model the weak peak condition.",
+          "definitions": "Pages two and three define containment by an order-isomorphic subsequence. Page four gives rank by length and counts each downset element at its rank. Page three defines unimodality using weak inequalities.",
+          "hypotheses": "The generating permutation is arbitrary and finite. Positions need only be strictly increasing. The ranks run from the empty pattern to the full length of the generator.",
+          "reviewer": "site-review-QmIjQ0Yl03ShZQQYky-cjx9lYsOlpm_UsXw0WDsK5vE",
+          "scope": "This review covers Vatter’s explicit principal-downset conjecture. The arbitrary-interval conjecture has a broader domain, and the layered conjecture restricts the generating permutation.",
+          "source_statement": "On page four of the second arXiv version, Vincent Vatter asks whether every principal downset in the permutation pattern poset is rank-unimodal. The preceding paragraph asks the same question about distinct-pattern counts at successive lengths."
+        },
+        "dependencies": "The target imports Mathlib and defines containment and rank counts locally. The prior mathematical results supply context and are absent from the target’s hypotheses.",
+        "domains": "The generator and each pattern are permutations of finite ordered sets. Lengths and the peak rank are natural numbers. The peak is at most the generator’s length.",
+        "evidence": {
+          "audit_sha256": "850888806c182a689059508abc584d3f5f7c02b6508943c8e75af9bb7f19212a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fbcec7be7d5f9b54bdd1b0e4e1dbecb4f4c0fcdcf6c2d019eed6957e2881335c"
+        },
+        "nonvacuity": "Every finite length admits a generator and every rank in range is inhabited by a standardized subsequence. At positive lengths the two ranges together cover every adjacent pair.",
+        "preparer": "site-publication-72b6410e21d51be8eb24b4cebd5741db293dfc1c",
+        "reviewer": "site-review-QmIjQ0Yl03ShZQQYky-cjx9lYsOlpm_UsXw0WDsK5vE",
+        "source_sha256": "00d0a44fbbf5d4f90a1373b0df29d02bcd0933b5e96bd224b659cabeb1699197",
+        "target_digest": "32a9b80a174c57a1ee60e95b62993310eed485c6fe516bdb71456f9dcba82cda"
+      },
       "source": {
         "authors": [
           "Vincent Vatter"
@@ -34,7 +58,7 @@
         "revision": "72b6410e21d51be8eb24b4cebd5741db293dfc1c",
         "sha256": "00d0a44fbbf5d4f90a1373b0df29d02bcd0933b5e96bd224b659cabeb1699197"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "32a9b80a174c57a1ee60e95b62993310eed485c6fe516bdb71456f9dcba82cda"
     }
   }
