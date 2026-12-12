@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every permutation $\\pi$ of length $n$, let $a_k$ be the number of distinct permutations of length $k$ contained in $\\pi$, for $0\\le k\\le n$.",
+      "id": "all-finite-permutations",
+      "lean_fragment": "∀ (n : ℕ) (π : Equiv.Perm (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Containment $\\sigma\\le\\pi$ means that a subsequence of $\\pi$ has the same relative order as $\\sigma$. The selected positions need only be strictly increasing.",
+      "id": "classical-pattern-containment",
+      "lean_fragment": "let contains (k : ℕ) (σ : Equiv.Perm (Fin k)) : Prop :=\n      ∃ f : Fin k → Fin n,\n        StrictMono f ∧ ∀ i j : Fin k, σ i < σ j ↔ π (f i) < π (f j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each contained permutation counts once, regardless of the number of its occurrences. The rank is the length, with the empty permutation at rank zero.",
+      "id": "distinct-patterns-by-rank",
+      "lean_fragment": "let rankSize (k : ℕ) : ℕ :=\n      Nat.card {σ : Equiv.Perm (Fin k) // contains k σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does there always exist an integer $m$ with $0\\le m\\le n$ such that\n$$\na_k\\le a_{k+1}\\quad(0\\le k<m),\\qquad a_{k+1}\\le a_k\\quad(m\\le k<n)?\n$$\nThe peak may be at either endpoint, and ties are allowed.",
+      "id": "weak-rise-then-weak-fall",
+      "lean_fragment": "∃ m : ℕ, m ≤ n ∧\n      (∀ k : ℕ, k < m → rankSize k ≤ rankSize (k + 1)) ∧\n      (∀ k : ℕ, m ≤ k → k < n → rankSize (k + 1) ≤ rankSize k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72b6410e21d51be8eb24b4cebd5741db293dfc1c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes ordinary subsequence containment, counts each distinct pattern of a given length once, and requires a peak in the resulting rank sequence for every finite permutation.",
+      "credit": "Vincent Vatter explicitly posed the principal-downset conjecture in the second arXiv version. He credits Murphy with an early example and McNamara and Steingrímsson with the broader interval conjecture. Pouzet and Rosenberg proved the initial weak increase. Vatter used a theorem of Sagan to establish the case of monotone layer sizes and reported a bounded check of compositions with Michael Albert.",
+      "motivation": "Can the number of distinct patterns in a permutation drop at one length and rise again at a later length? The conjecture says that a drop is followed only by weak decreases.",
+      "statement": "For every permutation $\\pi$ of length $n$, let $a_k$ be the number of distinct permutations of length $k$ contained in $\\pi$, for $0\\le k\\le n$. Is the rank sequence of the principal downset $\\{\\sigma:\\sigma\\le\\pi\\}$ always unimodal? Equivalently, does there always exist an integer $m$ with $0\\le m\\le n$ such that\n$$\na_k\\le a_{k+1}\\quad(0\\le k<m),\\qquad a_{k+1}\\le a_k\\quad(m\\le k<n)?\n$$\nThe peak may be at either endpoint, and ties are allowed.",
+      "title": "Rank unimodality of principal downsets in the permutation pattern poset"
+    },
+    "zh": {
+      "contribution": "形式化固定经典的子序列模式包含关系，按长度对不同模式各计一次，并要求每个有限置换的秩序列存在一个峰值位置。",
+      "credit": "文森特·瓦特在第二版预印本明确提出主下降理想猜想。他引述默菲的早期算例，并将范围更广的区间猜想归于麦克纳马拉和斯坦格里姆松。普泽和罗森伯格证明了前半段的弱递增性。瓦特借助萨根的定理证明了层长单调的情形，并报告了他与迈克尔·艾伯特对有界整数合成的核验。",
+      "motivation": "一个置换所含的不同模式按长度计数后，个数能否在一次下降之后再次上升？这项猜想断言，个数一旦下降，后续只能弱递减。",
+      "statement": "对任意长度为 $n$ 的置换 $\\pi$，令 $a_k$ 为 $\\pi$ 所包含的不同长度为 $k$ 的置换的个数，其中 $0\\le k\\le n$。主下降理想 $\\{\\sigma:\\sigma\\le\\pi\\}$ 的秩序列是否总是单峰的？等价地，是否总存在满足 $0\\le m\\le n$ 的整数 $m$，使得\n$$\na_k\\le a_{k+1}\\quad(0\\le k<m),\\qquad a_{k+1}\\le a_k\\quad(m\\le k<n)?\n$$\n峰值位置可以在任一端点，相邻项允许相等。",
+      "title": "置换模式偏序中主下降理想的秩单峰性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034144-8B40-PermutationPrincipalDownsetRankUnimodality",
+  "review_scope": {
+    "boundary_cases": "The empty permutation gives a singleton rank sequence. Both endpoint ranks count one pattern. An endpoint peak leaves the corresponding comparison range empty. Equal adjacent counts are allowed.",
+    "correspondence": {
+      "conclusion": "For every generator there is a peak rank up to which the counts weakly increase and after which they weakly decrease.",
+      "correspondence": "A strictly increasing position map and value-order equivalence model containment. The finite subtype counts patterns by length. The adjacent inequalities model the weak peak condition.",
+      "definitions": "Pages two and three define containment by an order-isomorphic subsequence. Page four gives rank by length and counts each downset element at its rank. Page three defines unimodality using weak inequalities.",
+      "hypotheses": "The generating permutation is arbitrary and finite. Positions need only be strictly increasing. The ranks run from the empty pattern to the full length of the generator.",
+      "reviewer": "site-review-QmIjQ0Yl03ShZQQYky-cjx9lYsOlpm_UsXw0WDsK5vE",
+      "scope": "This review covers Vatter’s explicit principal-downset conjecture. The arbitrary-interval conjecture has a broader domain, and the layered conjecture restricts the generating permutation.",
+      "source_statement": "On page four of the second arXiv version, Vincent Vatter asks whether every principal downset in the permutation pattern poset is rank-unimodal. The preceding paragraph asks the same question about distinct-pattern counts at successive lengths."
+    },
+    "dependencies": "The target imports Mathlib and defines containment and rank counts locally. The prior mathematical results supply context and are absent from the target’s hypotheses.",
+    "domains": "The generator and each pattern are permutations of finite ordered sets. Lengths and the peak rank are natural numbers. The peak is at most the generator’s length.",
+    "nonvacuity": "Every finite length admits a generator and every rank in range is inhabited by a standardized subsequence. At positive lengths the two ranges together cover every adjacent pair.",
+    "preparer": "site-publication-72b6410e21d51be8eb24b4cebd5741db293dfc1c",
+    "reviewer": "site-review-QmIjQ0Yl03ShZQQYky-cjx9lYsOlpm_UsXw0WDsK5vE",
+    "source_sha256": "00d0a44fbbf5d4f90a1373b0df29d02bcd0933b5e96bd224b659cabeb1699197",
+    "target_digest": "32a9b80a174c57a1ee60e95b62993310eed485c6fe516bdb71456f9dcba82cda"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vincent Vatter"
+    ],
+    "locator": "Conjecture Two dot One on page four of the second arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Vatter explicitly formulated the principal downset conjecture. He credits Murphy with an early observation and McNamara and Steingrímsson with the earlier conjecture for all intervals. Pouzet and Rosenberg proved the initial weak increase through at least the middle rank. Vatter deduced unimodality for layered permutations with monotone layer sizes from Sagan’s theorem. Albert and Vatter reported checking the layered case for compositions of length at most thirty-four.",
+    "revision": "72b6410e21d51be8eb24b4cebd5741db293dfc1c",
+    "sha256": "00d0a44fbbf5d4f90a1373b0df29d02bcd0933b5e96bd224b659cabeb1699197"
+  },
+  "source_digest": "00d0a44fbbf5d4f90a1373b0df29d02bcd0933b5e96bd224b659cabeb1699197",
+  "sources": {
+    "README.md": {
+      "sha256": "00d0a44fbbf5d4f90a1373b0df29d02bcd0933b5e96bd224b659cabeb1699197"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (π : Equiv.Perm (Fin n)),\n    let contains (k : ℕ) (σ : Equiv.Perm (Fin k)) : Prop :=\n      ∃ f : Fin k → Fin n,\n        StrictMono f ∧ ∀ i j : Fin k, σ i < σ j ↔ π (f i) < π (f j)\n    let rankSize (k : ℕ) : ℕ :=\n      Nat.card {σ : Equiv.Perm (Fin k) // contains k σ}\n    ∃ m : ℕ, m ≤ n ∧\n      (∀ k : ℕ, k < m → rankSize k ≤ rankSize (k + 1)) ∧\n      (∀ k : ℕ, m ≤ k → k < n → rankSize (k + 1) ≤ rankSize k)\n",
+    "state": "preparing",
+    "target_digest": "32a9b80a174c57a1ee60e95b62993310eed485c6fe516bdb71456f9dcba82cda"
+  },
+  "target_id": "proposition"
+}

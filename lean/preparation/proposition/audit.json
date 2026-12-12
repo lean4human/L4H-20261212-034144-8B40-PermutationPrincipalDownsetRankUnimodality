@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero has the unique empty permutation. Every positive length includes every possible ordering of its entries.",
+      "clause": "all-finite-permutations",
+      "conclusion": "For each generator the target asserts unimodality of its rank sequence, in the affirmative direction of Vatter’s conjecture.",
+      "definitions": "A permutation of the ordered finite index set represents a permutation of the same length in one-line notation. The change to zero-based labels preserves positions and value order.",
+      "dependencies": "The domain uses Mathlib finite ordinals and permutations. The target imports Mathlib and supplies its own proposition.",
+      "hypotheses": "The generator is any finite permutation, including the empty permutation. The permutation type gives exactly the required bijectivity.",
+      "nonvacuity": "Every length admits the identity permutation, so each length has an inhabited domain for the universal obligation.",
+      "quantifiers": "The statement ranges over every natural length and every permutation of that length. The peak is chosen after the length and generating permutation.",
+      "scope_and_credit": "Vatter posed the unrestricted principal-downset question in Conjecture Two dot One on page four. McNamara and Steingrímsson earlier conjectured the broader statement over all intervals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty selection witnesses the empty pattern. The identity map witnesses self-containment. A strictly increasing map into a smaller ordered finite set cannot exist.",
+      "clause": "classical-pattern-containment",
+      "conclusion": "The witness condition defines containment of the pattern in the generating permutation and hence membership in the classical principal downset.",
+      "definitions": "A strictly increasing map selects subsequence positions in order. The equivalence of value comparisons requires the selected entries to have exactly the relative order of the proposed pattern.",
+      "dependencies": "Containment is defined locally from the orders on the finite index sets and their permutation values. It uses no imported containment predicate.",
+      "hypotheses": "The position map is strictly increasing and its image may have gaps. The pattern and generator are bijections, so their entries are distinct.",
+      "nonvacuity": "Every generator contains itself and the empty pattern. The same witness condition permits genuinely nonconsecutive selections of positions.",
+      "quantifiers": "For each potential pattern there must be one map of its positions satisfying value-order equivalence for every pair of pattern positions.",
+      "scope_and_credit": "Pages two and three define containment by an order-isomorphic subsequence. The result of Elizalde and McNamara for consecutive patterns concerns a different order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero rank contains one empty pattern and the top rank contains only the generator. At full length the strictly increasing map must be the identity and relative order determines the permutation uniquely.",
+      "clause": "distinct-patterns-by-rank",
+      "conclusion": "The count is of distinct patterns. Multiple choices of positions witnessing one pattern do not change its contribution to the count.",
+      "definitions": "The subtype consists of permutations of the specified length satisfying local containment. Its natural cardinality counts the elements at that rank.",
+      "dependencies": "The count uses Mathlib natural cardinality applied to the finite subtype of permutations. Existence of a containment witness is a proposition.",
+      "hypotheses": "The ambient permutation type is finite, making the subtype finite at every rank. Each contained permutation contributes exactly one element.",
+      "nonvacuity": "Every rank in range has a pattern obtained by taking a prefix of the appropriate length and standardizing it.",
+      "quantifiers": "The rank is indexed by natural length. The comparison uses the counts at all ranks from zero through the length of the generator.",
+      "scope_and_credit": "Vatter defines the rank by length and counts elements at each rank on page four. Murphy’s example illustrates these counts for a single generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The increasing range is empty at a zero peak and the decreasing range is empty at the top peak. At length zero both ranges are empty and the peak is zero.",
+      "clause": "weak-rise-then-weak-fall",
+      "conclusion": "The two families of adjacent inequalities give the finite unimodal sequence of page three. Equal neighboring counts are allowed.",
+      "definitions": "The adjacent inequalities require weak increases before the peak and weak decreases from the peak through the last comparison at the top rank.",
+      "dependencies": "The conclusion uses the local rank counts and the natural-number order. It assumes no bound on the generator length.",
+      "hypotheses": "The peak bound keeps every compared rank in the principal downset, with either endpoint permitted as a peak.",
+      "nonvacuity": "At positive length each adjacent pair is covered by one of the ranges. One peak must work for the whole sequence.",
+      "quantifiers": "A natural peak is chosen separately for each generator and bounded by its length. Both adjacent comparisons quantify over all natural ranks in their respective ranges.",
+      "scope_and_credit": "This is the affirmative claim of Conjecture Two dot One. The first-half theorem and the monotone-layer result establish partial claims, and the composition check is bounded.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fbcec7be7d5f9b54bdd1b0e4e1dbecb4f4c0fcdcf6c2d019eed6957e2881335c",
+  "repository": "lean4human/L4H-20261212-034144-8B40-PermutationPrincipalDownsetRankUnimodality",
+  "reviewer_operation": "site-review-QmIjQ0Yl03ShZQQYky-cjx9lYsOlpm_UsXw0WDsK5vE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English manuscript and Lean bytes correspond to Vatter’s definitions on pages two and three and to all of Conjecture Two dot One on page four. The actual publication request and same-revision management record supply the matching Chinese statement and hypotheses. The four audited clauses cover the unrestricted generator, classical pattern containment, distinct rank counts from zero through full length, and the affirmative weak-unimodality conclusion. The interval conjecture and layered restriction have independent source locations.",
+  "source_digest": "00d0a44fbbf5d4f90a1373b0df29d02bcd0933b5e96bd224b659cabeb1699197",
+  "target_id": "proposition"
+}
